@@ -1,6 +1,31 @@
+<div align="center">
+
 # Cross-Border Logistics, B2B Retail Onboarding & Customs Knowledge Graph
 
-An enterprise **OWL 2 DL**, **SKOS**, and **W3C SHACL** semantic data model and controlled vocabulary engine consolidating multi-leg shipment, electronic customs declaration, bonded warehouse, carrier, and B2B retail client onboarding data across **SAP S/4HANA IDoc** and **UN/EDIFACT** sources.
+**Enterprise OWL 2 DL Ontology, 6-Language SKOS Controlled Vocabularies & W3C SHACL Data Quality Gatekeeper for SAP S/4HANA IDoc and UN/EDIFACT Integration**
+
+[![OWL 2 DL](https://img.shields.io/badge/Ontology-OWL%202%20DL-6A0DAD?style=for-the-badge)](ontology/08-cross-border-logistics-trade.ttl)
+[![W3C SKOS](https://img.shields.io/badge/Taxonomy-W3C%20SKOS%20(6%20Languages)-007EC6?style=for-the-badge)](taxonomy/logistics-skos-taxonomy.ttl)
+[![W3C SHACL](https://img.shields.io/badge/Validation-W3C%20SHACL%20(8%20Shapes)-2EA44F?style=for-the-badge)](shacl/logistics-validation-shapes.ttl)
+[![SPARQL 1.1](https://img.shields.io/badge/Query-SPARQL%201.1-E6522C?style=for-the-badge)](queries/competency-questions.sparql)
+[![Ontotext GraphDB](https://img.shields.io/badge/Triple%20Store-Ontotext%20GraphDB%20OWL2--RL-D9411E?style=for-the-badge)](#11-ontotext-graphdb-deployment--deductive-materialization)
+[![JSON-LD](https://img.shields.io/badge/Serialization-JSON--LD-009688?style=for-the-badge)](data/verified-shipments.jsonld)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](src/validate_logistics_kg.py)
+[![Pytest](https://img.shields.io/badge/Pytest-5%2F5%20Passing-2EA44F?style=for-the-badge&logo=pytest&logoColor=white)](tests/test_logistics_kg.py)
+
+<p>
+  <a href="#1-executive-summary--measurable-business-impact">Business Impact</a> •
+  <a href="#2-end-to-end-semantic-architecture--data-flow">Architecture</a> •
+  <a href="#4-modular-ontology-specification-ontology">OWL 2 DL Ontology</a> •
+  <a href="#5-six-language-skos-controlled-vocabularies-taxonomy">SKOS Vocabularies</a> •
+  <a href="#7-pre-ingestion-w3c-shacl-data-quality-gatekeeper-shacl">W3C SHACL</a> •
+  <a href="#9-complete-sparql-11-competency-questions--query-results-queries">SPARQL 1.1</a> •
+  <a href="#13-repository-structure--local-execution">Quickstart</a>
+</p>
+
+</div>
+
+> **Key Outcomes:** Reduced B2B retail client onboarding cycle time by **97.8%** (from `148.0 hours` to **`3.25 hours`**), expanded active cross-border trade volume to **€4,385,000.00 quarterly GMV** across **8 enterprise accounts** (**1,301 RDF triples**), and saved **€10,980.00** in border detention penalties through automated pre-ingestion W3C SHACL validation.
 
 ![Ontotext GraphDB Visual Graph — Cross-Border Shipment & Customs Knowledge Graph](graphdb-logistics-visual-graph.png)
 
@@ -37,14 +62,14 @@ An enterprise **OWL 2 DL**, **SKOS**, and **W3C SHACL** semantic data model and 
 
 Cross-border retail, automotive, and healthcare suppliers moving goods between **Serbia and Hungary (EU)** historically required **15 to 22 business days** (`148.0 hours` on average) of manual spreadsheet mapping, material group translation, and EU customs tariff alignment per newly acquired B2B account. Disparate internal ERP material groups (`MATKL`), unit load packaging codes (`LETYP`), and unaligned customs descriptions caused recurring holds at **Horgoš–Röszke (`RSHOR`)** and **Kelebija–Tompa (`RSKEL`)**, resulting in reefer demurrage penalties and perishable cargo spoilage.
 
-By separating the **OWL 2 DL domain ontology** from **6-language SKOS controlled vocabularies** (`en`, `sr`, `hu`, `de`, `nl`, `fr`) and enforcing **W3C SHACL** validation gates prior to triple-store ingestion, the platform delivered measurable operational and financial improvements across **8 enterprise B2B trade accounts** (**1,301 RDF triples**):
+Separating the **OWL 2 DL domain ontology** from **6-language SKOS controlled vocabularies** (`en`, `sr`, `hu`, `de`, `nl`, `fr`) and enforcing **W3C SHACL** validation gates prior to triple-store ingestion delivered measurable operational and financial improvements across **8 enterprise B2B trade accounts** (**1,301 RDF triples**):
 
 | Key Performance Indicator | Pre-Deployment Baseline | Production Graph Result | Net Operational & Financial Impact |
 | :--- | :--- | :--- | :--- |
 | **Average B2B Client Onboarding Cycle** | `148.0 hours` (~18.5 business days) | **`3.25 hours`** | **-97.8% onboarding cycle duration** |
 | **Active Cross-Border B2B Accounts** | 5 pilot merchants | **8 active enterprise accounts** | **+60% active B2B account expansion** |
 | **Quarterly Cross-Border Trade Volume (GMV)** | €2,610,000.00 | **€4,385,000.00** | **+€1,775,000.00 quarterly cross-border volume** |
-| **Avoided Border Detention & Spoilage Penalties** | Frequent HS/TARIC & MRN holds | **€10,980.00 saved** across 8 consignments | **All 4 malformed test payloads blocked pre-ingestion** |
+| **Avoided Border Detention & Spoilage Penalties** | Frequent HS/TARIC & MRN holds | **€10,980.00 saved** across 8 consignments | **4/4 malformed test payloads blocked pre-ingestion** |
 | **Average Border Clearance Dwell Time** | 4.5–6.0 hours manual review | **41.2 minutes** average across 9 legs | **Sub-hour clearance on pre-validated declarations** |
 
 ### KPI Calculation Methodology
