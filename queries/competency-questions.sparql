@@ -1,0 +1,119 @@
+# ==============================================================================
+# SPARQL 1.1 Competency Questions, Business ROI KPIs & JSON-LD Export Suite
+# ==============================================================================
+
+PREFIX log:  <http://neurozeljko.org/ontologies/cross-border-logistics#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# ------------------------------------------------------------------------------
+# CQ1: End-to-End Shipment Traceability (Route, Border, MRN, Value & Client)
+# ------------------------------------------------------------------------------
+SELECT DISTINCT ?shipmentId ?origin ?destination ?borderCode ?mrn ?declaredValue ?currency ?client ?eori
+WHERE {
+    ?shipment a log:Shipment ;
+              log:shipmentId ?shipmentId ;
+              log:originCountryCode ?origin ;
+              log:destinationCountryCode ?destination ;
+              log:hasTransportLeg ?leg ;
+              log:hasCustomsDeclaration ?decl ;
+              log:containsCargoItem ?cargo .
+
+    ?leg log:crossesBorderAt ?border .
+    ?border log:unLocode ?borderCode .
+
+    ?decl log:mrnNumber ?mrn ;
+          log:declaredValue ?declaredValue ;
+          log:currencyCode ?currency .
+
+    ?cargo log:offeredByClient ?client .
+    ?client log:eoriNumber ?eori .
+}
+ORDER BY ?shipmentId;
+
+# ------------------------------------------------------------------------------
+# CQ2: 6-Language SKOS Vocabulary & Legacy SAP IDoc / EU PRODCOM Crosswalk
+# ------------------------------------------------------------------------------
+SELECT ?concept ?labelEn ?labelSr ?labelHu ?labelDe ?labelNl ?labelFr ?legacyCode ?exactMatch
+WHERE {
+    ?concept a skos:Concept ;
+             skos:prefLabel ?labelEn .
+    FILTER(LANG(?labelEn) = "en")
+
+    OPTIONAL { ?concept skos:prefLabel ?labelSr . FILTER(LANG(?labelSr) = "sr") }
+    OPTIONAL { ?concept skos:prefLabel ?labelHu . FILTER(LANG(?labelHu) = "hu") }
+    OPTIONAL { ?concept skos:prefLabel ?labelDe . FILTER(LANG(?labelDe) = "de") }
+    OPTIONAL { ?concept skos:prefLabel ?labelNl . FILTER(LANG(?labelNl) = "nl") }
+    OPTIONAL { ?concept skos:prefLabel ?labelFr . FILTER(LANG(?labelFr) = "fr") }
+    OPTIONAL { ?concept log:legacyErpCode ?legacyCode . }
+    OPTIONAL { ?concept skos:exactMatch ?exactMatch . }
+}
+ORDER BY ?concept;
+
+# ------------------------------------------------------------------------------
+# CQ3: CONSTRUCT Clean Shipment & Customs Payload for Downstream JSON-LD APIs
+# ------------------------------------------------------------------------------
+CONSTRUCT {
+    ?shipment a log:Shipment ;
+              log:shipmentId ?shipmentId ;
+              log:originCountryCode ?origin ;
+              log:destinationCountryCode ?destination ;
+              log:hasCustomsDeclaration ?decl ;
+              log:containsCargoItem ?cargo .
+    ?decl log:mrnNumber ?mrn ;
+          log:declaredValue ?declaredValue ;
+          log:currencyCode ?currency .
+    ?cargo log:hasCargoCategory ?category ;
+           log:taricCode ?taric .
+    ?category skos:prefLabel ?catLabelEn ;
+              skos:exactMatch ?euCode .
+}
+WHERE {
+    ?shipment a log:Shipment ;
+              log:shipmentId ?shipmentId ;
+              log:originCountryCode ?origin ;
+              log:destinationCountryCode ?destination ;
+              log:hasCustomsDeclaration ?decl ;
+              log:containsCargoItem ?cargo .
+    ?decl log:mrnNumber ?mrn ;
+          log:declaredValue ?declaredValue ;
+          log:currencyCode ?currency .
+    ?cargo log:hasCargoCategory ?category .
+    OPTIONAL { ?cargo log:taricCode ?taric . }
+    ?category skos:prefLabel ?catLabelEn .
+    FILTER(LANG(?catLabelEn) = "en")
+    OPTIONAL { ?category skos:exactMatch ?euCode . }
+}
+
+# ------------------------------------------------------------------------------
+# CQ4: B2B Client Acquisition & Onboarding Time Reduction ROI
+# ------------------------------------------------------------------------------
+SELECT (COUNT(DISTINCT ?client) AS ?activeB2BClients)
+       (AVG(?legacyHrs) AS ?avgLegacyOnboardingHours)
+       (AVG(?newHrs) AS ?avgSemanticOnboardingHours)
+       (SUM(?gmv) AS ?totalQuarterlyGmvEur)
+WHERE {
+    ?client a log:TradeClient ;
+            log:legacyOnboardingHours ?legacyHrs ;
+            log:onboardingHours ?newHrs ;
+            log:quarterlyGmvEur ?gmv .
+}
+
+# ------------------------------------------------------------------------------
+# CQ5: Border Crossing Traffic & Avoided Detention Penalty Savings by Corridor
+# ------------------------------------------------------------------------------
+SELECT ?borderCode
+       (COUNT(DISTINCT ?shipment) AS ?shipmentCount)
+       (AVG(?waitMins) AS ?avgBorderWaitMinutes)
+       (SUM(?savedEur) AS ?totalAvoidedDetentionEur)
+WHERE {
+    ?shipment a log:Shipment ;
+              log:hasTransportLeg ?leg ;
+              log:hasCustomsDeclaration ?decl .
+    ?leg log:crossesBorderAt ?border ;
+         log:borderWaitMinutes ?waitMins .
+    ?border log:unLocode ?borderCode .
+    ?decl log:avoidedDetentionCostEur ?savedEur .
+}
+GROUP BY ?borderCode
+ORDER BY DESC(?shipmentCount)

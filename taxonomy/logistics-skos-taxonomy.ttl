@@ -1,0 +1,332 @@
+@prefix log:     <http://neurozeljko.org/ontologies/cross-border-logistics#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<http://neurozeljko.org/taxonomy/cross-border-logistics>
+    a skos:ConceptScheme ;
+    dcterms:title "European Cross-Border Retail & Logistics Controlled Vocabulary Package"@en ;
+    dcterms:description "Enterprise multilingual SKOS taxonomy suite (EN, SR, HU, DE, NL, FR) aligning legacy SAP S/4HANA IDoc and UN/EDIFACT codes with EU PRODCOM/TARIC, UN/ECE Rec. 21, and Incoterms 2020 standards."@en ;
+    skos:hasTopConcept
+        log:Cat_FoodAndBeverage,
+        log:Cat_IndustrialAndAuto,
+        log:Cat_ConsumerRetail,
+        log:Cat_PharmaAndHealthcare,
+        log:Pkg_UnitLoad,
+        log:Status_CustomsLifecycle,
+        log:Exc_BorderClearance,
+        log:Incoterm_2020_Root,
+        log:Handling_Standard_Root .
+
+log:IncotermsScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Incoterms 2020 Delivery Terms Scheme"@en, "Incoterms 2020 pariteti isporuke"@sr, "Incoterms 2020 szállítási paritások"@hu, "Incoterms 2020 Lieferklauseln"@de, "Incoterms 2020 leveringsvoorwaarden"@nl, "Conditions de livraison Incoterms 2020"@fr .
+
+log:HandlingRequirementScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Cargo Handling and Cold-Chain Specifications Scheme"@en, "Uslovi rukovanja i hladnog lanca"@sr, "Árukezelési és hűtőlánc előírások"@hu, "Frachtbehandlungs- und Kühlkettenvorschriften"@de, "Voorschriften voor vrachtbehandeling en koelketen"@nl, "Spécifications de manutention et chaîne du froid"@fr .
+
+# ==============================================================================
+# 1. CARGO CATEGORIES (6 Languages: EN / SR / HU / DE / NL / FR + EU & SAP Maps)
+# ==============================================================================
+
+log:Cat_FoodAndBeverage
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:topConceptOf <http://neurozeljko.org/taxonomy/cross-border-logistics> ;
+    skos:notation "01" ;
+    skos:prefLabel "Food and Beverage Cargo"@en, "Prehrambeni proizvodi i pića"@sr, "Élelmiszer és ital rakomány"@hu, "Lebensmittel- und Getränkefracht"@de, "Voedingsmiddelen- en drankvracht"@nl, "Fret alimentaire et boissons"@fr ;
+    skos:definition "Perishable and ambient agricultural, dairy, bakery, and beverage goods traded across retail supply chains."@en ;
+    skos:narrower log:Cat_ChilledDairy, log:Cat_Confectionery, log:Cat_FreshProduce, log:Cat_BottledBeverages ;
+    log:legacyErpCode "MATKL_FB00" .
+
+log:Cat_ChilledDairy
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_FoodAndBeverage ;
+    skos:notation "01.01" ;
+    skos:prefLabel "Chilled Dairy Products"@en, "Rashlađeni mlečni proizvodi"@sr, "Hűtött tejtermékek"@hu, "Gekühlte Milchprodukte"@de, "Gekoelde zuivelproducten"@nl, "Produits laitiers réfrigérés"@fr ;
+    skos:altLabel "Refrigerated Dairy Goods"@en, "Fermented Milk and Yogurt"@en ;
+    skos:definition "Pasteurized milk, yogurt, kefir, and fresh cheeses requiring continuous refrigeration between 2°C and 8°C."@en ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/105111> ;
+    skos:closeMatch <http://neurozeljko.org/legacy-edi/SAP_IDOC_MATKL_DAIRY01> ;
+    log:legacyErpCode "MATKL_DAIRY01" .
+
+log:Cat_Confectionery
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_FoodAndBeverage ;
+    skos:notation "01.02" ;
+    skos:prefLabel "Confectionery and Bakery Goods"@en, "Konditorski i pekarski proizvodi"@sr, "Édesipari és sütőipari termékek"@hu, "Süß- und Backwaren"@de, "Zoetwaren en bakkerijproducten"@nl, "Confiserie et produits de boulangerie"@fr ;
+    skos:definition "Packaged chocolate, biscuits, wafers, and shelf-stable bakery assortments for retail distribution."@en ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/108222> ;
+    skos:closeMatch <http://neurozeljko.org/legacy-edi/SAP_IDOC_MATKL_CONF02> ;
+    log:legacyErpCode "MATKL_CONF02" .
+
+log:Cat_FreshProduce
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_FoodAndBeverage ;
+    skos:notation "01.03" ;
+    skos:prefLabel "Fresh Fruits and Vegetables"@en, "Sveže voće i povrće"@sr, "Friss gyümölcs és zöldség"@hu, "Frisches Obst und Gemüse"@de, "Verse groenten en fruit"@nl, "Fruits et légumes frais"@fr ;
+    skos:definition "Fresh horticultural produce subject to border phytosanitary inspection and controlled temperature transport."@en ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/011300> ;
+    skos:closeMatch <http://neurozeljko.org/legacy-edi/SAP_IDOC_MATKL_PROD03> ;
+    log:legacyErpCode "MATKL_PROD03" .
+
+log:Cat_BottledBeverages
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_FoodAndBeverage ;
+    skos:notation "01.04" ;
+    skos:prefLabel "Mineral Water and Fruit Juices"@en, "Mineralna voda i voćni sokovi"@sr, "Ásványvíz és gyümölcslevek"@hu, "Mineralwasser und Fruchtsäfte"@de, "Mineraalwater en vruchtensappen"@nl, "Eaux minérales et jus de fruits"@fr ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/110711> ;
+    log:legacyErpCode "MATKL_BEV04" .
+
+log:Cat_IndustrialAndAuto
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:topConceptOf <http://neurozeljko.org/taxonomy/cross-border-logistics> ;
+    skos:notation "02" ;
+    skos:prefLabel "Automotive and Industrial Components"@en, "Automobilske i industrijske komponente"@sr, "Autóipari és ipari alkatrészek"@hu, "Automobil- und Industriekomponenten"@de, "Auto- en industriële componenten"@nl, "Composants automobiles et industriels"@fr ;
+    skos:narrower log:Cat_WiringHarnesses, log:Cat_PrecisionBearings, log:Cat_EVBatteryEnclosures ;
+    log:legacyErpCode "MATKL_IND00" .
+
+log:Cat_WiringHarnesses
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_IndustrialAndAuto ;
+    skos:notation "02.01" ;
+    skos:prefLabel "Automotive Wiring Harnesses"@en, "Automobilski kablovski setovi"@sr, "Autóipari kábelkötegek"@hu, "Kabelbäume für Kraftfahrzeuge"@de, "Kabelbomen voor motorvoertuigen"@nl, "Faisceaux de câbles automobiles"@fr ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/293110> ;
+    skos:closeMatch <http://neurozeljko.org/legacy-edi/SAP_IDOC_MATKL_WIRE01> ;
+    log:legacyErpCode "MATKL_WIRE01" .
+
+log:Cat_PrecisionBearings
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_IndustrialAndAuto ;
+    skos:notation "02.02" ;
+    skos:prefLabel "Precision Ball and Roller Bearings"@en, "Precizni kuglični i valjkasti ležajevi"@sr, "Precíziós golyós- és görgőscsapágyak"@hu, "Präzisionskugel- und Rollenlager"@de, "Precisiekogel- en rollagers"@nl, "Roulements à billes et à rouleaux de précision"@fr ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/281510> ;
+    log:legacyErpCode "MATKL_BEAR02" .
+
+log:Cat_EVBatteryEnclosures
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_IndustrialAndAuto ;
+    skos:notation "02.03" ;
+    skos:prefLabel "Aluminum EV Battery Housings"@en, "Aluminijumska kućišta za EV baterije"@sr, "Alumínium EV akkumulátorházak"@hu, "Aluminium-Batteriegehäuse für Elektrofahrzeuge"@de, "Aluminium EV-batterijbehuizingen"@nl, "Boîtiers de batterie VE en aluminium"@fr ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/293230> ;
+    log:legacyErpCode "MATKL_EVHS03" .
+
+log:Cat_ConsumerRetail
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:topConceptOf <http://neurozeljko.org/taxonomy/cross-border-logistics> ;
+    skos:notation "03" ;
+    skos:prefLabel "Consumer Apparel and Retail Goods"@en, "Odeća i maloprodajna roba široke potrošnje"@sr, "Ruházati és kiskereskedelmi cikkek"@hu, "Bekleidung und Einzelhandelswaren"@de, "Kleding en detailhandelsgoederen"@nl, "Vêtements et biens de consommation"@fr ;
+    skos:narrower log:Cat_TechnicalFootwear, log:Cat_HomeTextiles ;
+    log:legacyErpCode "MATKL_RET00" .
+
+log:Cat_TechnicalFootwear
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_ConsumerRetail ;
+    skos:notation "03.01" ;
+    skos:prefLabel "Technical and Outdoor Footwear"@en, "Tehnička i outdoor obuća"@sr, "Technikai és túralábbelik"@hu, "Technische und Outdoor-Schuhe"@de, "Technische en outdoorschoenen"@nl, "Chaussures techniques et de plein air"@fr ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/152013> ;
+    log:legacyErpCode "MATKL_FOOT01" .
+
+log:Cat_HomeTextiles
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_ConsumerRetail ;
+    skos:notation "03.02" ;
+    skos:prefLabel "Organic Cotton Home Textiles"@en, "Kućni tekstil od organskog pamuka"@sr, "Biopamut lakástextíliák"@hu, "Heimtextilien aus Bio-Baumwolle"@de, "Huistextiel van biologisch katoen"@nl, "Linge de maison en coton biologique"@fr ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/139212> ;
+    log:legacyErpCode "MATKL_TEXT02" .
+
+log:Cat_PharmaAndHealthcare
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:topConceptOf <http://neurozeljko.org/taxonomy/cross-border-logistics> ;
+    skos:notation "04" ;
+    skos:prefLabel "Pharmaceutical and OTC Healthcare Products"@en, "Farmaceutski i OTC zdravstveni proizvodi"@sr, "Gyógyszeripari és vény nélküli termékek"@hu, "Pharmazeutische und rezeptfreie Gesundheitsprodukte"@de, "Farmaceutische en zelfzorgproducten"@nl, "Produits pharmaceutiques et de santé sans ordonnance"@fr ;
+    skos:narrower log:Cat_OTCSupplements ;
+    log:legacyErpCode "MATKL_PHRM00" .
+
+log:Cat_OTCSupplements
+    a skos:Concept ;
+    skos:inScheme log:CargoCategoryScheme ;
+    skos:broader log:Cat_PharmaAndHealthcare ;
+    skos:notation "04.01" ;
+    skos:prefLabel "Vitamins and Dietary Supplements"@en, "Vitamini i dijetetski suplementi"@sr, "Vitaminok és étrend-kiegészítők"@hu, "Vitamine und Nahrungsergänzungsmittel"@de, "Vitaminen en voedingssupplementen"@nl, "Vitamines et compléments alimentaires"@fr ;
+    skos:exactMatch <http://data.europa.eu/qw1/prodcom2024/212013> ;
+    log:legacyErpCode "MATKL_VIT01" .
+
+# ==============================================================================
+# 2. PACKAGING TYPES (UN/ECE Rec. 21 & SAP LETYP Crosswalks)
+# ==============================================================================
+
+log:Pkg_UnitLoad
+    a skos:Concept ;
+    skos:inScheme log:PackagingTypeScheme ;
+    skos:prefLabel "Standardized Unit Load Packaging"@en, "Standardizovana jedinična ambalaža"@sr, "Szabványosított egységrakomány"@hu, "Standardisierte Ladeeinheit"@de, "Gestandaardiseerde laadeenheid"@nl, "Unité de charge standardisée"@fr ;
+    skos:narrower log:Pkg_EuroPallet, log:Pkg_IndustrialPallet, log:Pkg_IsothermContainer, log:Pkg_ReturnableCrate, log:Pkg_CorrugatedMasterCarton .
+
+log:Pkg_EuroPallet
+    a skos:Concept ;
+    skos:inScheme log:PackagingTypeScheme ;
+    skos:broader log:Pkg_UnitLoad ;
+    skos:prefLabel "EUR-EPAL Pallet (800x1200 mm)"@en, "Evro paleta (800x1200 mm)"@sr, "EUR-EPAL raklap (800x1200 mm)"@hu, "EUR-EPAL-Palette (800x1200 mm)"@de, "EUR-EPAL-pallet (800x1200 mm)"@nl, "Palette EUR-EPAL (800x1200 mm)"@fr ;
+    skos:exactMatch <https://unece.org/trade/uncefact/rec21/PX> ;
+    log:legacyErpCode "LETYP_EPAL" .
+
+log:Pkg_IndustrialPallet
+    a skos:Concept ;
+    skos:inScheme log:PackagingTypeScheme ;
+    skos:broader log:Pkg_UnitLoad ;
+    skos:prefLabel "ISO Industrial Pallet (1000x1200 mm)"@en, "ISO industrijska paleta (1000x1200 mm)"@sr, "ISO ipari raklap (1000x1200 mm)"@hu, "ISO-Industriepalette (1000x1200 mm)"@de, "ISO-industriepallet (1000x1200 mm)"@nl, "Palette industrielle ISO (1000x1200 mm)"@fr ;
+    skos:exactMatch <https://unece.org/trade/uncefact/rec21/8A> ;
+    log:legacyErpCode "LETYP_INDP" .
+
+log:Pkg_IsothermContainer
+    a skos:Concept ;
+    skos:inScheme log:PackagingTypeScheme ;
+    skos:broader log:Pkg_UnitLoad ;
+    skos:prefLabel "Insulated Cold-Chain Roll Container"@en, "Izotermni kontejner za hladni lanac"@sr, "Hőszigetelt hűtőlánc konténer"@hu, "Isolierter Kühlketten-Rollbehälter"@de, "Geïsoleerde koelketen-rolcontainer"@nl, "Conteneur roulant isotherme chaîne du froid"@fr ;
+    log:legacyErpCode "LETYP_ISO01" .
+
+log:Pkg_ReturnableCrate
+    a skos:Concept ;
+    skos:inScheme log:PackagingTypeScheme ;
+    skos:broader log:Pkg_UnitLoad ;
+    skos:prefLabel "Foldable Returnable Plastic Crate (IFCO)"@en, "Sklopiva povratna plastična gajba (IFCO)"@sr, "Összecsukható visszaváltható műanyag rekesz"@hu, "Faltbare Mehrweg-Kunststoffkiste"@de, "Opvouwbare herbruikbare kunststof krat"@nl, "Caisse plastique réutilisable pliable"@fr ;
+    log:legacyErpCode "LETYP_IFCO" .
+
+log:Pkg_CorrugatedMasterCarton
+    a skos:Concept ;
+    skos:inScheme log:PackagingTypeScheme ;
+    skos:broader log:Pkg_UnitLoad ;
+    skos:prefLabel "Heavy-Duty Corrugated Export Carton"@en, "Ojačana transportna kartonska kutija"@sr, "Erősített hullámkarton exportdoboz"@hu, "Schwerlast-Exportkarton aus Wellpappe"@de, "Zware golfkartonnen exportdoos"@nl, "Carton d'exportation en carton ondulé renforcé"@fr ;
+    skos:exactMatch <https://unece.org/trade/uncefact/rec21/CT> ;
+    log:legacyErpCode "LETYP_CART" .
+
+# ==============================================================================
+# 3. CUSTOMS STATUS CODES (EDIFACT CUSDEC/CUSRES & EU NCTS/AES Alignment)
+# ==============================================================================
+
+log:Status_CustomsLifecycle
+    a skos:Concept ;
+    skos:inScheme log:CustomsStatusScheme ;
+    skos:prefLabel "Customs Declaration Lifecycle State"@en ;
+    skos:narrower log:Status_PreLodged, log:Status_CustomsCleared, log:Status_HeldForInspection, log:Status_TransitReleased, log:Status_Rejected .
+
+log:Status_PreLodged
+    a skos:Concept ;
+    skos:inScheme log:CustomsStatusScheme ;
+    skos:broader log:Status_CustomsLifecycle ;
+    skos:prefLabel "Pre-Lodged Electronic Declaration"@en, "Unapred podneta elektronska deklaracija"@sr, "Előzetesen benyújtott elektronikus nyilatkozat"@hu, "Vorab eingereichte elektronische Zollanmeldung"@de, "Vooraf ingediende elektronische aangifte"@nl, "Déclaration électronique pré-déposée"@fr ;
+    skos:closeMatch <http://neurozeljko.org/legacy-edi/EDIFACT_CUSDEC_01> ;
+    log:legacyErpCode "STAT_PRELODGE" .
+
+log:Status_CustomsCleared
+    a skos:Concept ;
+    skos:inScheme log:CustomsStatusScheme ;
+    skos:broader log:Status_CustomsLifecycle ;
+    skos:prefLabel "Customs Cleared for Free Circulation"@en, "Ocarinjeno za slobodan promet"@sr, "Szabad forgalomba bocsátva"@hu, "Zollrechtlich abgefertigt"@de, "Vrijgegeven voor het vrije verkeer"@nl, "Dédouané pour mise en libre pratique"@fr ;
+    skos:closeMatch <http://neurozeljko.org/legacy-edi/EDIFACT_CUSRES_REL> ;
+    log:legacyErpCode "STAT_CLEARED" .
+
+log:Status_TransitReleased
+    a skos:Concept ;
+    skos:inScheme log:CustomsStatusScheme ;
+    skos:broader log:Status_CustomsLifecycle ;
+    skos:prefLabel "Released Under NCTS T1/T2 Transit Procedure"@en, "Pušteno u NCTS T1/T2 tranzitni postupak"@sr, "NCTS T1/T2 árutovábbítási eljárás alá vonva"@hu, "Im NCTS-Versandverfahren T1/T2 freigegeben"@de, "Vrijgegeven onder NCTS T1/T2-douanevervoer"@nl, "Libéré sous régime de transit NCTS T1/T2"@fr ;
+    log:legacyErpCode "STAT_NCTS_T1" .
+
+log:Status_HeldForInspection
+    a skos:Concept ;
+    skos:inScheme log:CustomsStatusScheme ;
+    skos:broader log:Status_CustomsLifecycle ;
+    skos:prefLabel "Held for Border Veterinary/Phyto Inspection"@en, "Zadržano na graničnoj inspekciji"@sr, "Határállomási ellenőrzésre visszatartva"@hu, "Für Veterinär-/Pflanzenschaukontrolle zurückgehalten"@de, "Opgehouden voor veterinaire/fytosanitaire controle"@nl, "Retenu pour inspection vétérinaire/phytosanitaire"@fr ;
+    log:legacyErpCode "STAT_HOLD_INSP" .
+
+log:Status_Rejected
+    a skos:Concept ;
+    skos:inScheme log:CustomsStatusScheme ;
+    skos:broader log:Status_CustomsLifecycle ;
+    skos:prefLabel "Customs Declaration Rejected"@en, "Carinska deklaracija odbijena"@sr, "Vámnyilatkozat elutasítva"@hu, "Zollanmeldung abgelehnt"@de, "Douaneaangifte geweigerd"@nl, "Déclaration en douane rejetée"@fr ;
+    log:legacyErpCode "STAT_REJECTED" .
+
+# ==============================================================================
+# 4. EXCEPTION REASONS, INCOTERMS 2020 & HANDLING REQUIREMENTS
+# ==============================================================================
+
+log:Exc_BorderClearance
+    a skos:Concept ;
+    skos:inScheme log:ExceptionReasonScheme ;
+    skos:prefLabel "Border Clearance Exception Category"@en ;
+    skos:narrower log:Exc_TaricMismatch, log:Exc_MissingEori, log:Exc_MissingPhytoCert, log:Exc_ColdChainBreach, log:Exc_OriginProofIncomplete .
+
+log:Exc_TaricMismatch
+    a skos:Concept ;
+    skos:inScheme log:ExceptionReasonScheme ;
+    skos:broader log:Exc_BorderClearance ;
+    skos:prefLabel "HS/TARIC Classification Mismatch"@en, "Neslaganje HS/TARIC tarifne oznake"@sr, "HS/TARIC vámtarifaszám eltérés"@hu, "HS/TARIC-Tarifnummer-Abweichung"@de, "HS/TARIC-tariefcode komt niet overeen"@nl, "Discordance de classement tarifaire SH/TARIC"@fr ;
+    log:legacyErpCode "ERR_TARIC_01" .
+
+log:Exc_MissingEori
+    a skos:Concept ;
+    skos:inScheme log:ExceptionReasonScheme ;
+    skos:broader log:Exc_BorderClearance ;
+    skos:prefLabel "Invalid or Unregistered EU EORI Number"@en, "Nevažeći ili neregistrovan EU EORI broj"@sr, "Érvénytelen vagy nem regisztrált EU EORI szám"@hu, "Ungültige oder nicht registrierte EU-EORI-Nummer"@de, "Ongeldig of niet-geregistreerd EU-EORI-nummer"@nl, "Numéro EORI UE invalide ou non enregistré"@fr ;
+    log:legacyErpCode "ERR_EORI_02" .
+
+log:Exc_MissingPhytoCert
+    a skos:Concept ;
+    skos:inScheme log:ExceptionReasonScheme ;
+    skos:broader log:Exc_BorderClearance ;
+    skos:prefLabel "Missing Phytosanitary / Veterinary Certificate"@en, "Nedostaje fitosanitarni ili veterinarski sertifikat"@sr, "Hiányzó növény- vagy állategészségügyi bizonyítvány"@hu, "Fehlendes Pflanzengesundheits-/Veterinärzeugnis"@de, "Ontbrekend fytosanitair of veterinair certificaat"@nl, "Certificat phytosanitaire ou vétérinaire manquant"@fr ;
+    log:legacyErpCode "ERR_PHYTO_03" .
+
+log:Exc_ColdChainBreach
+    a skos:Concept ;
+    skos:inScheme log:ExceptionReasonScheme ;
+    skos:broader log:Exc_BorderClearance ;
+    skos:prefLabel "Reefer Temperature Excursion Alert"@en, "Odstupanje temperature u hladnom lancu"@sr, "Hűtőlánc hőmérséklet-eltérés riasztás"@hu, "Kühlketten-Temperaturabweichung"@de, "Temperatuurafwijking in de koelketen"@nl, "Alerte d'excursion de température chaîne du froid"@fr ;
+    log:legacyErpCode "ERR_TEMP_04" .
+
+log:Exc_OriginProofIncomplete
+    a skos:Concept ;
+    skos:inScheme log:ExceptionReasonScheme ;
+    skos:broader log:Exc_BorderClearance ;
+    skos:prefLabel "Missing EUR.1 Preferential Origin Certificate"@en, "Nedostaje EUR.1 dokaz o preferencijalnom poreklu"@sr, "Hiányzó EUR.1 származási bizonyítvány"@hu, "Fehlender Präferenznachweis EUR.1"@de, "Ontbrekend EUR.1-certificaat van preferentiële oorsprong"@nl, "Certificat d'origine préférentielle EUR.1 manquant"@fr ;
+    log:legacyErpCode "ERR_ORIG_05" .
+
+log:Incoterm_2020_Root
+    a skos:Concept ;
+    skos:inScheme log:IncotermsScheme ;
+    skos:prefLabel "Incoterms 2020 Trade Terms"@en ;
+    skos:narrower log:Incoterm_EXW, log:Incoterm_FCA, log:Incoterm_CPT, log:Incoterm_CIP, log:Incoterm_DAP, log:Incoterm_DPU, log:Incoterm_DDP .
+
+log:Incoterm_EXW a skos:Concept ; skos:inScheme log:IncotermsScheme ; skos:broader log:Incoterm_2020_Root ; skos:prefLabel "Ex Works (EXW)"@en .
+log:Incoterm_FCA a skos:Concept ; skos:inScheme log:IncotermsScheme ; skos:broader log:Incoterm_2020_Root ; skos:prefLabel "Free Carrier (FCA)"@en .
+log:Incoterm_CPT a skos:Concept ; skos:inScheme log:IncotermsScheme ; skos:broader log:Incoterm_2020_Root ; skos:prefLabel "Carriage Paid To (CPT)"@en .
+log:Incoterm_CIP a skos:Concept ; skos:inScheme log:IncotermsScheme ; skos:broader log:Incoterm_2020_Root ; skos:prefLabel "Carriage and Insurance Paid To (CIP)"@en .
+log:Incoterm_DAP a skos:Concept ; skos:inScheme log:IncotermsScheme ; skos:broader log:Incoterm_2020_Root ; skos:prefLabel "Delivered at Place (DAP)"@en .
+log:Incoterm_DPU a skos:Concept ; skos:inScheme log:IncotermsScheme ; skos:broader log:Incoterm_2020_Root ; skos:prefLabel "Delivered at Place Unloaded (DPU)"@en .
+log:Incoterm_DDP a skos:Concept ; skos:inScheme log:IncotermsScheme ; skos:broader log:Incoterm_2020_Root ; skos:prefLabel "Delivered Duty Paid (DDP)"@en .
+
+log:Handling_Standard_Root
+    a skos:Concept ;
+    skos:inScheme log:HandlingRequirementScheme ;
+    skos:prefLabel "Cargo Handling Specifications"@en ;
+    skos:narrower log:Handling_ColdChain2to8C, log:Handling_FrozenMinus18C, log:Handling_FragileDoNotStack, log:Handling_KeepDry, log:Handling_PharmaGDP .
+
+log:Handling_ColdChain2to8C a skos:Concept ; skos:inScheme log:HandlingRequirementScheme ; skos:broader log:Handling_Standard_Root ; skos:prefLabel "Cold Chain 2°C–8°C"@en .
+log:Handling_FrozenMinus18C a skos:Concept ; skos:inScheme log:HandlingRequirementScheme ; skos:broader log:Handling_Standard_Root ; skos:prefLabel "Deep Frozen -18°C"@en .
+log:Handling_FragileDoNotStack a skos:Concept ; skos:inScheme log:HandlingRequirementScheme ; skos:broader log:Handling_Standard_Root ; skos:prefLabel "Fragile — Do Not Double Stack"@en .
+log:Handling_KeepDry a skos:Concept ; skos:inScheme log:HandlingRequirementScheme ; skos:broader log:Handling_Standard_Root ; skos:prefLabel "Keep Dry — Moisture Sensitive"@en .
+log:Handling_PharmaGDP a skos:Concept ; skos:inScheme log:HandlingRequirementScheme ; skos:broader log:Handling_Standard_Root ; skos:prefLabel "EU Good Distribution Practice (GDP) 15°C–25°C"@en .

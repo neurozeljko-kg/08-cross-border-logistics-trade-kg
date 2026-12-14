@@ -1,0 +1,308 @@
+@prefix log:     <http://neurozeljko.org/ontologies/cross-border-logistics#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix schema:  <https://schema.org/> .
+
+<http://neurozeljko.org/ontologies/cross-border-logistics/enterprise-extension>
+    a owl:Ontology ;
+    owl:versionIRI <http://neurozeljko.org/ontologies/cross-border-logistics/enterprise-extension/1.0.0> ;
+    dcterms:title "Enterprise Cross-Border Logistics, Customs & B2B Onboarding Extension"@en ;
+    dcterms:description "Modular OWL 2 DL domain extension covering bonded warehouses, customs brokers, commercial invoices, transport equipment, EDI/IDoc message envelopes, property chains, and B2B client onboarding KPIs."@en .
+
+# ==============================================================================
+# EXTENDED DOMAIN CLASSES (TBox)
+# ==============================================================================
+
+log:CustomsBroker
+    a owl:Class ;
+    rdfs:subClassOf schema:Organization ;
+    rdfs:label "Customs Broker"@en ;
+    rdfs:comment "Licensed customs brokerage agency filing electronic NCTS/AES declarations on behalf of trade clients."@en .
+
+log:BondedWarehouse
+    a owl:Class ;
+    rdfs:subClassOf schema:Place ;
+    rdfs:label "Bonded Customs Warehouse"@en ;
+    rdfs:comment "Customs-supervised storage facility or free-zone terminal for cross-border consolidation."@en .
+
+log:CommercialInvoice
+    a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Commercial Invoice"@en ;
+    rdfs:comment "Cross-border B2B commercial invoice supporting customs valuation and origin verification."@en .
+
+log:TransportEquipment
+    a owl:Class ;
+    rdfs:label "Transport Equipment"@en ;
+    rdfs:comment "Physical vehicle, trailer, or intermodal container assigned to a transport leg."@en .
+
+log:RefrigeratedTrailer
+    a owl:Class ;
+    rdfs:subClassOf log:TransportEquipment ;
+    rdfs:label "Refrigerated Reefer Trailer"@en ;
+    rdfs:comment "Temperature-controlled ATP-certified trailer for perishable and pharmaceutical cargo."@en .
+
+log:StandardCurtainsiderTrailer
+    a owl:Class ;
+    rdfs:subClassOf log:TransportEquipment ;
+    rdfs:label "Standard Curtainsider Trailer"@en .
+
+log:BorderInspectionEvent
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Border Inspection Event"@en ;
+    rdfs:comment "Veterinary, phytosanitary, or physical customs inspection recorded at a border crossing point."@en .
+
+log:EDIMessageEnvelope
+    a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "EDI / SAP IDoc Message Envelope"@en ;
+    rdfs:comment "Source ERP or UN/EDIFACT interchange message from which shipment triples were ingested."@en .
+
+log:ServiceLevelAgreement
+    a owl:Class ;
+    rdfs:label "Client Onboarding & Clearance SLA"@en .
+
+# ==============================================================================
+# DEFINED OWL 2 CLASSES (EquivalentTo Restrictions for Reasoner Materialization)
+# ==============================================================================
+
+log:ColdChainCargoItem
+    a owl:Class ;
+    rdfs:subClassOf log:CargoItem ;
+    rdfs:label "Cold-Chain Cargo Item"@en ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty log:hasHandlingRequirement ;
+        owl:hasValue log:Handling_ColdChain2to8C
+    ] .
+
+log:HighValueCustomsDeclaration
+    a owl:Class ;
+    rdfs:subClassOf log:CustomsDeclaration ;
+    rdfs:label "High-Value Customs Declaration (>= 25,000 EUR)"@en ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty log:declaredValue ;
+        owl:someValuesFrom [
+            a rdfs:Datatype ;
+            owl:onDatatype xsd:decimal ;
+            owl:withRestrictions ( [ xsd:minInclusive "25000.00"^^xsd:decimal ] )
+        ]
+    ] .
+
+log:FastTrackOnboardedClient
+    a owl:Class ;
+    rdfs:subClassOf log:TradeClient ;
+    rdfs:label "Fast-Track Semantic Onboarded Client (<= 4.0 Hours)"@en ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty log:onboardingHours ;
+        owl:someValuesFrom [
+            a rdfs:Datatype ;
+            owl:onDatatype xsd:decimal ;
+            owl:withRestrictions ( [ xsd:maxInclusive "4.0"^^xsd:decimal ] )
+        ]
+    ] .
+
+# ==============================================================================
+# EXTENDED OBJECT PROPERTIES, INVERSES & PROPERTY CHAINS (RBox)
+# ==============================================================================
+
+log:filedByBroker
+    a owl:ObjectProperty ;
+    rdfs:domain log:CustomsDeclaration ;
+    rdfs:range log:CustomsBroker ;
+    rdfs:label "filed by customs broker"@en .
+
+log:hasCommercialInvoice
+    a owl:ObjectProperty ;
+    rdfs:domain log:CustomsDeclaration ;
+    rdfs:range log:CommercialInvoice ;
+    rdfs:label "has commercial invoice"@en .
+
+log:originWarehouse
+    a owl:ObjectProperty ;
+    rdfs:domain log:TransportLeg ;
+    rdfs:range log:BondedWarehouse ;
+    rdfs:label "origin warehouse"@en .
+
+log:destinationWarehouse
+    a owl:ObjectProperty ;
+    rdfs:domain log:TransportLeg ;
+    rdfs:range log:BondedWarehouse ;
+    rdfs:label "destination warehouse"@en .
+
+log:usesEquipment
+    a owl:ObjectProperty ;
+    rdfs:domain log:TransportLeg ;
+    rdfs:range log:TransportEquipment ;
+    rdfs:label "uses transport equipment"@en .
+
+log:hasInspectionEvent
+    a owl:ObjectProperty ;
+    rdfs:domain log:CustomsDeclaration ;
+    rdfs:range log:BorderInspectionEvent ;
+    rdfs:label "has border inspection event"@en .
+
+log:inspectedAtBorder
+    a owl:ObjectProperty ;
+    rdfs:domain log:BorderInspectionEvent ;
+    rdfs:range log:BorderCrossingPoint ;
+    rdfs:label "inspected at border crossing"@en .
+
+log:ingestedFromEDI
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain log:Shipment ;
+    rdfs:range log:EDIMessageEnvelope ;
+    rdfs:label "ingested from EDI/IDoc message"@en .
+
+log:governedBySLA
+    a owl:ObjectProperty ;
+    rdfs:domain log:TradeClient ;
+    rdfs:range log:ServiceLevelAgreement ;
+    rdfs:label "governed by SLA"@en .
+
+log:isTransportLegOf
+    a owl:ObjectProperty ;
+    owl:inverseOf log:hasTransportLeg ;
+    rdfs:domain log:TransportLeg ;
+    rdfs:range log:Shipment ;
+    rdfs:label "is transport leg of"@en .
+
+log:offersCargoItem
+    a owl:ObjectProperty ;
+    owl:inverseOf log:offeredByClient ;
+    rdfs:domain log:TradeClient ;
+    rdfs:range log:CargoItem ;
+    rdfs:label "offers cargo item"@en .
+
+# Property Chain 1: Shipment -> hasTransportLeg -> crossesBorderAt => transitsBorderPoint
+log:transitsBorderPoint
+    a owl:ObjectProperty ;
+    rdfs:domain log:Shipment ;
+    rdfs:range log:BorderCrossingPoint ;
+    owl:propertyChainAxiom ( log:hasTransportLeg log:crossesBorderAt ) ;
+    rdfs:label "transits border crossing point"@en .
+
+# Property Chain 2: Shipment -> containsCargoItem -> offeredByClient => shipsGoodsForClient
+log:shipsGoodsForClient
+    a owl:ObjectProperty ;
+    rdfs:domain log:Shipment ;
+    rdfs:range log:TradeClient ;
+    owl:propertyChainAxiom ( log:containsCargoItem log:offeredByClient ) ;
+    rdfs:label "ships goods for B2B client"@en .
+
+# ==============================================================================
+# EXTENDED DATA PROPERTIES (Business ROI, Customs Tariff & Telemetry Metrics)
+# ==============================================================================
+
+log:pibOrVatNumber
+    a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain log:TradeClient ;
+    rdfs:range xsd:string .
+
+log:clientCountryCode
+    a owl:DatatypeProperty ;
+    rdfs:domain log:TradeClient ;
+    rdfs:range xsd:string .
+
+log:legacyOnboardingHours
+    a owl:DatatypeProperty ;
+    rdfs:domain log:TradeClient ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Baseline manual onboarding duration in hours prior to semantic catalog deployment."@en .
+
+log:quarterlyGmvEur
+    a owl:DatatypeProperty ;
+    rdfs:domain log:TradeClient ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Quarterly cross-border Gross Merchandise Value in EUR generated by the onboarded client."@en .
+
+log:cmrWaybillNumber
+    a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain log:Shipment ;
+    rdfs:range xsd:string .
+
+log:taricCode
+    a owl:DatatypeProperty ;
+    rdfs:domain log:CargoItem ;
+    rdfs:range xsd:string ;
+    rdfs:comment "10-digit EU TARIC / Combined Nomenclature customs tariff code."@en .
+
+log:grossWeightKg
+    a owl:DatatypeProperty ;
+    rdfs:domain log:CargoItem ;
+    rdfs:range xsd:decimal .
+
+log:netWeightKg
+    a owl:DatatypeProperty ;
+    rdfs:domain log:CargoItem ;
+    rdfs:range xsd:decimal .
+
+log:palletCount
+    a owl:DatatypeProperty ;
+    rdfs:domain log:CargoItem ;
+    rdfs:range xsd:integer .
+
+log:temperatureMinCelsius
+    a owl:DatatypeProperty ;
+    rdfs:domain log:CargoItem ;
+    rdfs:range xsd:decimal .
+
+log:temperatureMaxCelsius
+    a owl:DatatypeProperty ;
+    rdfs:domain log:CargoItem ;
+    rdfs:range xsd:decimal .
+
+log:sealNumber
+    a owl:DatatypeProperty ;
+    rdfs:domain log:TransportLeg ;
+    rdfs:range xsd:string .
+
+log:borderWaitMinutes
+    a owl:DatatypeProperty ;
+    rdfs:domain log:TransportLeg ;
+    rdfs:range xsd:integer .
+
+log:avoidedDetentionCostEur
+    a owl:DatatypeProperty ;
+    rdfs:domain log:CustomsDeclaration ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Estimated demurrage and spoilage penalty avoided through pre-clearance SHACL validation."@en .
+
+log:invoiceNumber
+    a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain log:CommercialInvoice ;
+    rdfs:range xsd:string .
+
+log:invoiceAmountEur
+    a owl:DatatypeProperty ;
+    rdfs:domain log:CommercialInvoice ;
+    rdfs:range xsd:decimal .
+
+log:vehiclePlateNumber
+    a owl:DatatypeProperty ;
+    rdfs:domain log:TransportEquipment ;
+    rdfs:range xsd:string .
+
+log:ediMessageType
+    a owl:DatatypeProperty ;
+    rdfs:domain log:EDIMessageEnvelope ;
+    rdfs:range xsd:string .
+
+log:ediInterchangeId
+    a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain log:EDIMessageEnvelope ;
+    rdfs:range xsd:string .
+
+log:warehouseCode
+    a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain log:BondedWarehouse ;
+    rdfs:range xsd:string .

@@ -1,0 +1,618 @@
+[
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment_HUN_SRB_2026_004",
+    "@type": [
+      "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment"
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#containsCargoItem": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_AutoBearings_04"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#destinationCountryCode": [
+      {
+        "@value": "RS"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCustomsDeclaration": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26HU004411"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#originCountryCode": [
+      {
+        "@value": "HU"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#shipmentId": [
+      {
+        "@value": "SHP-2026-004"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment_SRB_HUN_2026_001",
+    "@type": [
+      "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment"
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#containsCargoItem": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_YogurtBatch_01"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#destinationCountryCode": [
+      {
+        "@value": "HU"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCustomsDeclaration": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS001928"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#originCountryCode": [
+      {
+        "@value": "RS"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#shipmentId": [
+      {
+        "@value": "SHP-2026-001"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_BudaConfectionery_03",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCargoCategory": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_Confectionery"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#taricCode": [
+      {
+        "@value": "1806901900"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_PharmaSupplements_06",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCargoCategory": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_OTCSupplements"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#taricCode": [
+      {
+        "@value": "2106909855"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_OTCSupplements",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "http://data.europa.eu/qw1/prodcom2024/212013"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Vitamins and Dietary Supplements"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26HU009182",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#currencyCode": [
+      {
+        "@value": "EUR"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#declaredValue": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "27950.00"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#mrnNumber": [
+      {
+        "@value": "26HU00918273645190"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS001928",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#currencyCode": [
+      {
+        "@value": "EUR"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#declaredValue": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "18500.00"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#mrnNumber": [
+      {
+        "@value": "26RS00192837465102"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_AutoBearings_04",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCargoCategory": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_PrecisionBearings"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#taricCode": [
+      {
+        "@value": "8482109000"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment_SRB_HUN_2026_002",
+    "@type": [
+      "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment"
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#containsCargoItem": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_FreshApples_02"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#destinationCountryCode": [
+      {
+        "@value": "HU"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCustomsDeclaration": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS002847"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#originCountryCode": [
+      {
+        "@value": "RS"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#shipmentId": [
+      {
+        "@value": "SHP-2026-002"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment_SRB_HUN_2026_008",
+    "@type": [
+      "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment"
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#containsCargoItem": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_OrganicTextiles_08"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#destinationCountryCode": [
+      {
+        "@value": "HU"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCustomsDeclaration": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS009941"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#originCountryCode": [
+      {
+        "@value": "RS"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#shipmentId": [
+      {
+        "@value": "SHP-2026-008"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_OutdoorFootwear_05",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCargoCategory": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_TechnicalFootwear"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#taricCode": [
+      {
+        "@value": "6403911300"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_BottledBeverages",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "http://data.europa.eu/qw1/prodcom2024/110711"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Mineral Water and Fruit Juices"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_TechnicalFootwear",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "http://data.europa.eu/qw1/prodcom2024/152013"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Technical and Outdoor Footwear"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26HU006654",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#currencyCode": [
+      {
+        "@value": "EUR"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#declaredValue": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "14900.00"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#mrnNumber": [
+      {
+        "@value": "26HU00665432109876"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment_HUN_SRB_2026_007",
+    "@type": [
+      "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment"
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#containsCargoItem": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_MineralWater_07"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#destinationCountryCode": [
+      {
+        "@value": "RS"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCustomsDeclaration": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26HU006654"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#originCountryCode": [
+      {
+        "@value": "HU"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#shipmentId": [
+      {
+        "@value": "SHP-2026-007"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_FreshApples_02",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCargoCategory": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_FreshProduce"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#taricCode": [
+      {
+        "@value": "0808108090"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_FreshProduce",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "http://data.europa.eu/qw1/prodcom2024/011300"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Fresh Fruits and Vegetables"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS002847",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#currencyCode": [
+      {
+        "@value": "EUR"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#declaredValue": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "12400.50"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#mrnNumber": [
+      {
+        "@value": "26RS00284719203845"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_YogurtBatch_01",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCargoCategory": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_ChilledDairy"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#taricCode": [
+      {
+        "@value": "0403209100"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_PrecisionBearings",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "http://data.europa.eu/qw1/prodcom2024/281510"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Precision Ball and Roller Bearings"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment_HUN_SRB_2026_003",
+    "@type": [
+      "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment"
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#containsCargoItem": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_BudaConfectionery_03"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#destinationCountryCode": [
+      {
+        "@value": "RS"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCustomsDeclaration": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26HU009182"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#originCountryCode": [
+      {
+        "@value": "HU"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#shipmentId": [
+      {
+        "@value": "SHP-2026-003"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_OrganicTextiles_08",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCargoCategory": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_HomeTextiles"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#taricCode": [
+      {
+        "@value": "6302310090"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment_SRB_HUN_2026_006",
+    "@type": [
+      "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment"
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#containsCargoItem": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_PharmaSupplements_06"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#destinationCountryCode": [
+      {
+        "@value": "HU"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCustomsDeclaration": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS008812"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#originCountryCode": [
+      {
+        "@value": "RS"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#shipmentId": [
+      {
+        "@value": "SHP-2026-006"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS008812",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#currencyCode": [
+      {
+        "@value": "EUR"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#declaredValue": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "46500.00"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#mrnNumber": [
+      {
+        "@value": "26RS00881234987611"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_ChilledDairy",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "http://data.europa.eu/qw1/prodcom2024/105111"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Chilled Dairy Products"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment_SRB_HUN_2026_005",
+    "@type": [
+      "http://neurozeljko.org/ontologies/cross-border-logistics#Shipment"
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#containsCargoItem": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_OutdoorFootwear_05"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#destinationCountryCode": [
+      {
+        "@value": "HU"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCustomsDeclaration": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS007788"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#originCountryCode": [
+      {
+        "@value": "RS"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#shipmentId": [
+      {
+        "@value": "SHP-2026-005"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_HomeTextiles",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "http://data.europa.eu/qw1/prodcom2024/139212"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Organic Cotton Home Textiles"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_Confectionery",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "http://data.europa.eu/qw1/prodcom2024/108222"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Confectionery and Bakery Goods"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cargo_MineralWater_07",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#hasCargoCategory": [
+      {
+        "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Cat_BottledBeverages"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#taricCode": [
+      {
+        "@value": "2201101100"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS007788",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#currencyCode": [
+      {
+        "@value": "EUR"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#declaredValue": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "31800.00"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#mrnNumber": [
+      {
+        "@value": "26RS00778899001122"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26RS009941",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#currencyCode": [
+      {
+        "@value": "EUR"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#declaredValue": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "22300.00"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#mrnNumber": [
+      {
+        "@value": "26RS00994123456789"
+      }
+    ]
+  },
+  {
+    "@id": "http://neurozeljko.org/ontologies/cross-border-logistics#Decl_MRN_26HU004411",
+    "http://neurozeljko.org/ontologies/cross-border-logistics#currencyCode": [
+      {
+        "@value": "EUR"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#declaredValue": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "64200.00"
+      }
+    ],
+    "http://neurozeljko.org/ontologies/cross-border-logistics#mrnNumber": [
+      {
+        "@value": "26HU00441122334455"
+      }
+    ]
+  }
+]

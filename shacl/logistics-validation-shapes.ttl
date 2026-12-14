@@ -1,0 +1,204 @@
+@prefix log:  <http://neurozeljko.org/ontologies/cross-border-logistics#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# 1. Mandatory Shipment Attributes & ISO 3166-1 Alpha-2 Country Codes
+log:ShipmentValidationShape
+    a sh:NodeShape ;
+    sh:targetClass log:Shipment ;
+    sh:property [
+        sh:path log:shipmentId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^SHP-[0-9]{4}-[0-9]{3,}$" ;
+        sh:message "Shipment must have a unique shipmentId matching pattern SHP-YYYY-NNN." ;
+    ] ;
+    sh:property [
+        sh:path log:originCountryCode ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{2}$" ;
+        sh:message "originCountryCode must follow ISO 3166-1 alpha-2 format (e.g., RS, HU)." ;
+    ] ;
+    sh:property [
+        sh:path log:destinationCountryCode ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{2}$" ;
+        sh:message "destinationCountryCode must follow ISO 3166-1 alpha-2 format (e.g., RS, HU)." ;
+    ] ;
+    sh:property [
+        sh:path log:hasTransportLeg ;
+        sh:minCount 1 ;
+        sh:message "Every Shipment must include at least one TransportLeg." ;
+    ] ;
+    sh:property [
+        sh:path log:containsCargoItem ;
+        sh:minCount 1 ;
+        sh:message "Every Shipment must contain at least one CargoItem." ;
+    ] ;
+    sh:property [
+        sh:path log:hasCustomsDeclaration ;
+        sh:minCount 1 ;
+        sh:message "Every cross-border Shipment must reference a CustomsDeclaration." ;
+    ] ;
+    sh:property [
+        sh:path log:hasIncoterms ;
+        sh:minCount 1 ;
+        sh:message "Every Shipment must declare an Incoterms 2020 SKOS concept." ;
+    ] .
+
+# 2. Customs Declaration MRN, ISO 4217 Currency & Positive Valuation
+log:CustomsDeclarationValidationShape
+    a sh:NodeShape ;
+    sh:targetClass log:CustomsDeclaration ;
+    sh:property [
+        sh:path log:mrnNumber ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9]{2}[A-Z]{2}[A-Z0-9]{14}$" ;
+        sh:message "CustomsDeclaration requires a valid 18-character Movement Reference Number (MRN)." ;
+    ] ;
+    sh:property [
+        sh:path log:currencyCode ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{3}$" ;
+        sh:message "currencyCode must follow ISO 4217 three-letter currency format (e.g., EUR, RSD, HUF)." ;
+    ] ;
+    sh:property [
+        sh:path log:declaredValue ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0 ;
+        sh:message "declaredValue must be strictly greater than zero." ;
+    ] .
+
+# 3. Transport Leg Date Chronology (Arrival >= Departure)
+log:TransportLegChronologyShape
+    a sh:NodeShape ;
+    sh:targetClass log:TransportLeg ;
+    sh:property [
+        sh:path log:estimatedDeparture ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path log:estimatedArrival ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path log:operatedByCarrier ;
+        sh:minCount 1 ;
+        sh:message "Every TransportLeg must be assigned to an operatedByCarrier." ;
+    ] ;
+    sh:sparql [
+        sh:message "estimatedArrival must be greater than or equal to estimatedDeparture." ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this <http://neurozeljko.org/ontologies/cross-border-logistics#estimatedDeparture> ?dep .
+                $this <http://neurozeljko.org/ontologies/cross-border-logistics#estimatedArrival> ?arr .
+                FILTER (?arr < ?dep)
+            }
+        """ ;
+    ] .
+
+# 4. B2B Trade Client EORI & Semantic Onboarding SLA (< 24h)
+log:TradeClientOnboardingShape
+    a sh:NodeShape ;
+    sh:targetClass log:TradeClient ;
+    sh:property [
+        sh:path log:eoriNumber ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{2}[A-Z0-9]{8,15}$" ;
+        sh:message "TradeClient must declare a valid EORI registration number." ;
+    ] ;
+    sh:property [
+        sh:path log:onboardingHours ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:maxInclusive 24.0 ;
+        sh:message "Semantic client onboarding must complete within the 24-hour SLA." ;
+    ] .
+
+# 5. Cargo Item Vocabulary Completeness & Weight/Temperature Physics
+log:CargoItemCompletenessShape
+    a sh:NodeShape ;
+    sh:targetClass log:CargoItem ;
+    sh:property [
+        sh:path log:offeredByClient ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path log:hasCargoCategory ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path log:hasPackagingType ;
+        sh:minCount 1 ;
+    ] ;
+    sh:sparql [
+        sh:message "grossWeightKg must be greater than or equal to netWeightKg." ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this <http://neurozeljko.org/ontologies/cross-border-logistics#grossWeightKg> ?gross .
+                $this <http://neurozeljko.org/ontologies/cross-border-logistics#netWeightKg> ?net .
+                FILTER (?gross < ?net)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "temperatureMaxCelsius must be greater than or equal to temperatureMinCelsius." ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this <http://neurozeljko.org/ontologies/cross-border-logistics#temperatureMinCelsius> ?tMin .
+                $this <http://neurozeljko.org/ontologies/cross-border-logistics#temperatureMaxCelsius> ?tMax .
+                FILTER (?tMax < ?tMin)
+            }
+        """ ;
+    ] .
+
+# 6. Border Crossing UN/LOCODE Syntax
+log:BorderCrossingPointShape
+    a sh:NodeShape ;
+    sh:targetClass log:BorderCrossingPoint ;
+    sh:property [
+        sh:path log:unLocode ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{5}$" ;
+        sh:message "BorderCrossingPoint must declare a 5-letter UN/LOCODE." ;
+    ] .
+
+# 7. SKOS Concept Quality Gate
+log:SKOSConceptQualityShape
+    a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property [
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:message "Every SKOS Concept must declare at least one skos:prefLabel." ;
+    ] .
+
+# 8. Commercial Invoice Positive Amount
+log:CommercialInvoiceShape
+    a sh:NodeShape ;
+    sh:targetClass log:CommercialInvoice ;
+    sh:property [
+        sh:path log:invoiceNumber ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path log:invoiceAmountEur ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0 ;
+    ] .

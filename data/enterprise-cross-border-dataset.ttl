@@ -1,0 +1,587 @@
+@prefix log:     <http://neurozeljko.org/ontologies/cross-border-logistics#> .
+@prefix schema:  <https://schema.org/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ==============================================================================
+# BORDER CROSSING POINTS, BONDED WAREHOUSES, BROKERS & CARRIERS
+# ==============================================================================
+
+log:Border_Horgos_Roszke
+    a log:BorderCrossingPoint ;
+    rdfs:label "Horgoš (RS) – Röszke (HU) E75 Highway Corridor"@en ;
+    log:unLocode "RSHOR" .
+
+log:Border_Kelebija_Tompa
+    a log:BorderCrossingPoint ;
+    rdfs:label "Kelebija (RS) – Tompa (HU) Commercial Terminal"@en ;
+    log:unLocode "RSKEL" .
+
+log:Border_BackiBreg_Hercegszanto
+    a log:BorderCrossingPoint ;
+    rdfs:label "Bački Breg (RS) – Hercegszántó (HU) Crossing"@en ;
+    log:unLocode "RSBBR" .
+
+log:Border_Rajka_Rusovce
+    a log:BorderCrossingPoint ;
+    rdfs:label "Rajka (HU) – Rusovce (SK) Transit Corridor"@en ;
+    log:unLocode "HURJK" .
+
+log:Warehouse_SuboticaFreeZone
+    a log:BondedWarehouse ;
+    rdfs:label "Subotica Free Zone Consolidation Terminal"@en ;
+    log:warehouseCode "WH-RS-SUB01" .
+
+log:Warehouse_SzegedIntermodal
+    a log:BondedWarehouse ;
+    rdfs:label "Szeged Southern Intermodal Customs Hub"@en ;
+    log:warehouseCode "WH-HU-SZE01" .
+
+log:Warehouse_BudapestBILK
+    a log:BondedWarehouse ;
+    rdfs:label "Budapest BILK Logistics & Cold Storage Center"@en ;
+    log:warehouseCode "WH-HU-BUD01" .
+
+log:Warehouse_BelgradeDobanovci
+    a log:BondedWarehouse ;
+    rdfs:label "Belgrade Dobanovci Customs Bonded Terminal"@en ;
+    log:warehouseCode "WH-RS-BEG01" .
+
+log:Broker_PannoniaCustoms_HU
+    a log:CustomsBroker ;
+    rdfs:label "Pannonia Customs & AEO Brokerage Kft."@en .
+
+log:Broker_SeverSped_RS
+    a log:CustomsBroker ;
+    rdfs:label "SeverSped Carinsko Posredovanje d.o.o."@en .
+
+log:Carrier_PanonTrans_HU
+    a log:Carrier ;
+    rdfs:label "PanonTrans Logistics Kft. (Szeged)"@en .
+
+log:Carrier_VojvodinaCargo_RS
+    a log:Carrier ;
+    rdfs:label "Vojvodina Cargo & Spedition d.o.o. (Subotica)"@en .
+
+log:Carrier_DanubeExpress_AT
+    a log:Carrier ;
+    rdfs:label "Danube Express Intermodal GmbH (Vienna)"@en .
+
+log:Equipment_Reefer_HU842
+    a log:RefrigeratedTrailer ;
+    log:vehiclePlateNumber "HU-RFR-842" .
+
+log:Equipment_Reefer_RS219
+    a log:RefrigeratedTrailer ;
+    log:vehiclePlateNumber "SU-412-RF" .
+
+log:Equipment_Curtain_HU509
+    a log:StandardCurtainsiderTrailer ;
+    log:vehiclePlateNumber "HU-TRL-509" .
+
+log:SLA_Enterprise_24h
+    a log:ServiceLevelAgreement ;
+    rdfs:label "24-Hour Automated Semantic Client Onboarding SLA"@en .
+
+# ==============================================================================
+# 10 B2B RETAIL & TRADE CLIENTS (Before/After Semantic Onboarding KPIs)
+# ==============================================================================
+
+log:Client_SuboticaDairy_RS
+    a log:TradeClient ;
+    rdfs:label "Subotica Dairy & Mlekara AD"@en ;
+    log:pibOrVatNumber "104829104" ;
+    log:eoriNumber "RS104829104" ;
+    log:clientCountryCode "RS" ;
+    log:legacyOnboardingHours "144.0"^^xsd:decimal ;
+    log:onboardingHours "3.5"^^xsd:decimal ;
+    log:quarterlyGmvEur "620000.00"^^xsd:decimal ;
+    log:governedBySLA log:SLA_Enterprise_24h .
+
+log:Client_NoviSadFresh_RS
+    a log:TradeClient ;
+    rdfs:label "Novi Sad AgroFresh Export d.o.o."@en ;
+    log:pibOrVatNumber "209184721" ;
+    log:eoriNumber "RS209184721" ;
+    log:clientCountryCode "RS" ;
+    log:legacyOnboardingHours "160.0"^^xsd:decimal ;
+    log:onboardingHours "4.0"^^xsd:decimal ;
+    log:quarterlyGmvEur "480000.00"^^xsd:decimal ;
+    log:governedBySLA log:SLA_Enterprise_24h .
+
+log:Client_BudaRetailGroup_HU
+    a log:TradeClient ;
+    rdfs:label "Buda Retail & Confectionery Zrt."@en ;
+    log:pibOrVatNumber "HU12948571" ;
+    log:eoriNumber "HU129485710" ;
+    log:clientCountryCode "HU" ;
+    log:legacyOnboardingHours "120.0"^^xsd:decimal ;
+    log:onboardingHours "2.5"^^xsd:decimal ;
+    log:quarterlyGmvEur "740000.00"^^xsd:decimal ;
+    log:governedBySLA log:SLA_Enterprise_24h .
+
+log:Client_SzegedAutoParts_HU
+    a log:TradeClient ;
+    rdfs:label "Szeged Precision Automotive Kft."@en ;
+    log:pibOrVatNumber "HU38471920" ;
+    log:eoriNumber "HU384719204" ;
+    log:clientCountryCode "HU" ;
+    log:legacyOnboardingHours "168.0"^^xsd:decimal ;
+    log:onboardingHours "3.0"^^xsd:decimal ;
+    log:quarterlyGmvEur "950000.00"^^xsd:decimal ;
+    log:governedBySLA log:SLA_Enterprise_24h .
+
+log:Client_BelgradeApparel_RS
+    a log:TradeClient ;
+    rdfs:label "Belgrade Outdoor Apparel Group d.o.o."@en ;
+    log:pibOrVatNumber "501928374" ;
+    log:eoriNumber "RS501928374" ;
+    log:clientCountryCode "RS" ;
+    log:legacyOnboardingHours "136.0"^^xsd:decimal ;
+    log:onboardingHours "3.8"^^xsd:decimal ;
+    log:quarterlyGmvEur "410000.00"^^xsd:decimal ;
+    log:governedBySLA log:SLA_Enterprise_24h .
+
+log:Client_VrsacPharmaOTC_RS
+    a log:TradeClient ;
+    rdfs:label "Vršac Nutraceuticals & OTC d.o.o."@en ;
+    log:pibOrVatNumber "602938475" ;
+    log:eoriNumber "RS602938475" ;
+    log:clientCountryCode "RS" ;
+    log:legacyOnboardingHours "176.0"^^xsd:decimal ;
+    log:onboardingHours "3.2"^^xsd:decimal ;
+    log:quarterlyGmvEur "530000.00"^^xsd:decimal ;
+    log:governedBySLA log:SLA_Enterprise_24h .
+
+log:Client_DebrecenBeverages_HU
+    a log:TradeClient ;
+    rdfs:label "Debrecen Mineral Springs Kft."@en ;
+    log:pibOrVatNumber "HU77482910" ;
+    log:eoriNumber "HU774829102" ;
+    log:clientCountryCode "HU" ;
+    log:legacyOnboardingHours "128.0"^^xsd:decimal ;
+    log:onboardingHours "2.8"^^xsd:decimal ;
+    log:quarterlyGmvEur "360000.00"^^xsd:decimal ;
+    log:governedBySLA log:SLA_Enterprise_24h .
+
+log:Client_ZrenjaninTextiles_RS
+    a log:TradeClient ;
+    rdfs:label "Banat Organic Home Textiles d.o.o."@en ;
+    log:pibOrVatNumber "881920341" ;
+    log:eoriNumber "RS881920341" ;
+    log:clientCountryCode "RS" ;
+    log:legacyOnboardingHours "152.0"^^xsd:decimal ;
+    log:onboardingHours "3.2"^^xsd:decimal ;
+    log:quarterlyGmvEur "295000.00"^^xsd:decimal ;
+    log:governedBySLA log:SLA_Enterprise_24h .
+
+# ==============================================================================
+# 8 VERIFIED MULTI-LEG CROSS-BORDER SHIPMENTS (SHP-2026-001 through SHP-2026-008)
+# ==============================================================================
+
+# --- SHP-2026-001: Subotica (RS) -> Horgoš-Röszke -> Budapest (HU) ---
+log:Cargo_YogurtBatch_01
+    a log:CargoItem ;
+    log:offeredByClient log:Client_SuboticaDairy_RS ;
+    log:hasCargoCategory log:Cat_ChilledDairy ;
+    log:hasPackagingType log:Pkg_EuroPallet ;
+    log:hasHandlingRequirement log:Handling_ColdChain2to8C ;
+    log:taricCode "0403209100" ;
+    log:grossWeightKg "8400.0"^^xsd:decimal ;
+    log:netWeightKg "7950.0"^^xsd:decimal ;
+    log:palletCount 16 ;
+    log:temperatureMinCelsius "2.0"^^xsd:decimal ;
+    log:temperatureMaxCelsius "6.0"^^xsd:decimal .
+
+log:Leg_Subotica_Budapest_01
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_PanonTrans_HU ;
+    log:crossesBorderAt log:Border_Horgos_Roszke ;
+    log:originWarehouse log:Warehouse_SuboticaFreeZone ;
+    log:destinationWarehouse log:Warehouse_BudapestBILK ;
+    log:usesEquipment log:Equipment_Reefer_HU842 ;
+    log:sealNumber "SEAL-RS-88412" ;
+    log:borderWaitMinutes 35 ;
+    log:estimatedDeparture "2026-06-15T08:00:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-06-15T14:30:00"^^xsd:dateTime .
+
+log:Invoice_INV_2026_1001
+    a log:CommercialInvoice ;
+    log:invoiceNumber "INV-RS-2026-1001" ;
+    log:invoiceAmountEur "18500.00"^^xsd:decimal .
+
+log:EDI_IDOC_2026_001
+    a log:EDIMessageEnvelope ;
+    log:ediMessageType "SAP_IDOC_SHPMNT05" ;
+    log:ediInterchangeId "IDOC-0000849201" .
+
+log:Decl_MRN_26RS001928
+    a log:CustomsDeclaration ;
+    log:hasCustomsStatus log:Status_CustomsCleared ;
+    log:filedByBroker log:Broker_PannoniaCustoms_HU ;
+    log:hasCommercialInvoice log:Invoice_INV_2026_1001 ;
+    log:mrnNumber "26RS00192837465102" ;
+    log:currencyCode "EUR" ;
+    log:declaredValue "18500.00"^^xsd:decimal ;
+    log:avoidedDetentionCostEur "1450.00"^^xsd:decimal .
+
+log:Shipment_SRB_HUN_2026_001
+    a log:Shipment ;
+    log:shipmentId "SHP-2026-001" ;
+    log:cmrWaybillNumber "CMR-2026-10001" ;
+    log:originCountryCode "RS" ;
+    log:destinationCountryCode "HU" ;
+    log:containsCargoItem log:Cargo_YogurtBatch_01 ;
+    log:hasTransportLeg log:Leg_Subotica_Budapest_01 ;
+    log:hasCustomsDeclaration log:Decl_MRN_26RS001928 ;
+    log:hasIncoterms log:Incoterm_DAP ;
+    log:ingestedFromEDI log:EDI_IDOC_2026_001 .
+
+# --- SHP-2026-002: Multi-Leg Novi Sad (RS) -> Kelebija-Tompa -> Szeged -> Budapest (HU) ---
+log:Cargo_FreshApples_02
+    a log:CargoItem ;
+    log:offeredByClient log:Client_NoviSadFresh_RS ;
+    log:hasCargoCategory log:Cat_FreshProduce ;
+    log:hasPackagingType log:Pkg_ReturnableCrate ;
+    log:hasHandlingRequirement log:Handling_ColdChain2to8C ;
+    log:taricCode "0808108090" ;
+    log:grossWeightKg "14200.0"^^xsd:decimal ;
+    log:netWeightKg "13500.0"^^xsd:decimal ;
+    log:palletCount 22 ;
+    log:temperatureMinCelsius "3.0"^^xsd:decimal ;
+    log:temperatureMaxCelsius "7.0"^^xsd:decimal .
+
+log:Leg_NoviSad_Kelebija_02A
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_VojvodinaCargo_RS ;
+    log:crossesBorderAt log:Border_Kelebija_Tompa ;
+    log:usesEquipment log:Equipment_Reefer_RS219 ;
+    log:sealNumber "SEAL-RS-90124" ;
+    log:borderWaitMinutes 110 ;
+    log:estimatedDeparture "2026-06-18T06:00:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-06-18T09:15:00"^^xsd:dateTime .
+
+log:Leg_Tompa_Budapest_02B
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_PanonTrans_HU ;
+    log:crossesBorderAt log:Border_Kelebija_Tompa ;
+    log:originWarehouse log:Warehouse_SzegedIntermodal ;
+    log:destinationWarehouse log:Warehouse_BudapestBILK ;
+    log:usesEquipment log:Equipment_Reefer_HU842 ;
+    log:borderWaitMinutes 25 ;
+    log:estimatedDeparture "2026-06-18T10:00:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-06-18T13:45:00"^^xsd:dateTime .
+
+log:Inspection_Phyto_002
+    a log:BorderInspectionEvent ;
+    log:inspectedAtBorder log:Border_Kelebija_Tompa ;
+    rdfs:label "Phytosanitary Certificate Verification at Kelebija-Tompa"@en .
+
+log:Decl_MRN_26RS002847
+    a log:CustomsDeclaration ;
+    log:hasCustomsStatus log:Status_HeldForInspection ;
+    log:hasExceptionReason log:Exc_MissingPhytoCert ;
+    log:hasInspectionEvent log:Inspection_Phyto_002 ;
+    log:filedByBroker log:Broker_SeverSped_RS ;
+    log:mrnNumber "26RS00284719203845" ;
+    log:currencyCode "EUR" ;
+    log:declaredValue "12400.50"^^xsd:decimal ;
+    log:avoidedDetentionCostEur "980.00"^^xsd:decimal .
+
+log:Shipment_SRB_HUN_2026_002
+    a log:Shipment ;
+    log:shipmentId "SHP-2026-002" ;
+    log:cmrWaybillNumber "CMR-2026-10002" ;
+    log:originCountryCode "RS" ;
+    log:destinationCountryCode "HU" ;
+    log:containsCargoItem log:Cargo_FreshApples_02 ;
+    log:hasTransportLeg log:Leg_NoviSad_Kelebija_02A, log:Leg_Tompa_Budapest_02B ;
+    log:hasCustomsDeclaration log:Decl_MRN_26RS002847 ;
+    log:hasIncoterms log:Incoterm_FCA .
+
+# --- SHP-2026-003: Reverse Flow Budapest (HU) -> Horgoš-Röszke -> Belgrade (RS) ---
+log:Cargo_BudaConfectionery_03
+    a log:CargoItem ;
+    log:offeredByClient log:Client_BudaRetailGroup_HU ;
+    log:hasCargoCategory log:Cat_Confectionery ;
+    log:hasPackagingType log:Pkg_EuroPallet ;
+    log:hasHandlingRequirement log:Handling_KeepDry ;
+    log:taricCode "1806901900" ;
+    log:grossWeightKg "9800.0"^^xsd:decimal ;
+    log:netWeightKg "9200.0"^^xsd:decimal ;
+    log:palletCount 18 .
+
+log:Leg_Budapest_Belgrade_03
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_DanubeExpress_AT ;
+    log:crossesBorderAt log:Border_Horgos_Roszke ;
+    log:originWarehouse log:Warehouse_BudapestBILK ;
+    log:destinationWarehouse log:Warehouse_BelgradeDobanovci ;
+    log:usesEquipment log:Equipment_Curtain_HU509 ;
+    log:borderWaitMinutes 40 ;
+    log:estimatedDeparture "2026-07-02T07:30:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-07-02T15:00:00"^^xsd:dateTime .
+
+log:Decl_MRN_26HU009182
+    a log:CustomsDeclaration ;
+    log:hasCustomsStatus log:Status_CustomsCleared ;
+    log:filedByBroker log:Broker_PannoniaCustoms_HU ;
+    log:mrnNumber "26HU00918273645190" ;
+    log:currencyCode "EUR" ;
+    log:declaredValue "27950.00"^^xsd:decimal ;
+    log:avoidedDetentionCostEur "1450.00"^^xsd:decimal .
+
+log:Shipment_HUN_SRB_2026_003
+    a log:Shipment ;
+    log:shipmentId "SHP-2026-003" ;
+    log:cmrWaybillNumber "CMR-2026-10003" ;
+    log:originCountryCode "HU" ;
+    log:destinationCountryCode "RS" ;
+    log:containsCargoItem log:Cargo_BudaConfectionery_03 ;
+    log:hasTransportLeg log:Leg_Budapest_Belgrade_03 ;
+    log:hasCustomsDeclaration log:Decl_MRN_26HU009182 ;
+    log:hasIncoterms log:Incoterm_DDP .
+
+# --- SHP-2026-004: Szeged (HU) -> Horgoš-Röszke -> Kragujevac (RS) Automotive JIT ---
+log:Cargo_AutoBearings_04
+    a log:CargoItem ;
+    log:offeredByClient log:Client_SzegedAutoParts_HU ;
+    log:hasCargoCategory log:Cat_PrecisionBearings ;
+    log:hasPackagingType log:Pkg_IndustrialPallet ;
+    log:hasHandlingRequirement log:Handling_FragileDoNotStack ;
+    log:taricCode "8482109000" ;
+    log:grossWeightKg "11500.0"^^xsd:decimal ;
+    log:netWeightKg "10900.0"^^xsd:decimal ;
+    log:palletCount 14 .
+
+log:Leg_Szeged_Kragujevac_04
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_PanonTrans_HU ;
+    log:crossesBorderAt log:Border_Horgos_Roszke ;
+    log:originWarehouse log:Warehouse_SzegedIntermodal ;
+    log:usesEquipment log:Equipment_Curtain_HU509 ;
+    log:borderWaitMinutes 30 ;
+    log:estimatedDeparture "2026-07-10T05:00:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-07-10T11:30:00"^^xsd:dateTime .
+
+log:Decl_MRN_26HU004411
+    a log:CustomsDeclaration ;
+    log:hasCustomsStatus log:Status_CustomsCleared ;
+    log:filedByBroker log:Broker_PannoniaCustoms_HU ;
+    log:mrnNumber "26HU00441122334455" ;
+    log:currencyCode "EUR" ;
+    log:declaredValue "64200.00"^^xsd:decimal ;
+    log:avoidedDetentionCostEur "1800.00"^^xsd:decimal .
+
+log:Shipment_HUN_SRB_2026_004
+    a log:Shipment ;
+    log:shipmentId "SHP-2026-004" ;
+    log:cmrWaybillNumber "CMR-2026-10004" ;
+    log:originCountryCode "HU" ;
+    log:destinationCountryCode "RS" ;
+    log:containsCargoItem log:Cargo_AutoBearings_04 ;
+    log:hasTransportLeg log:Leg_Szeged_Kragujevac_04 ;
+    log:hasCustomsDeclaration log:Decl_MRN_26HU004411 ;
+    log:hasIncoterms log:Incoterm_DAP .
+
+# --- SHP-2026-005: Belgrade (RS) -> Bački Breg-Hercegszántó -> Győr (HU) ---
+log:Cargo_OutdoorFootwear_05
+    a log:CargoItem ;
+    log:offeredByClient log:Client_BelgradeApparel_RS ;
+    log:hasCargoCategory log:Cat_TechnicalFootwear ;
+    log:hasPackagingType log:Pkg_EuroPallet ;
+    log:hasHandlingRequirement log:Handling_KeepDry ;
+    log:taricCode "6403911300" ;
+    log:grossWeightKg "6200.0"^^xsd:decimal ;
+    log:netWeightKg "5750.0"^^xsd:decimal ;
+    log:palletCount 20 .
+
+log:Leg_Belgrade_Gyor_05
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_VojvodinaCargo_RS ;
+    log:crossesBorderAt log:Border_BackiBreg_Hercegszanto ;
+    log:originWarehouse log:Warehouse_BelgradeDobanovci ;
+    log:borderWaitMinutes 28 ;
+    log:estimatedDeparture "2026-08-04T09:00:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-08-04T17:45:00"^^xsd:dateTime .
+
+log:Decl_MRN_26RS007788
+    a log:CustomsDeclaration ;
+    log:hasCustomsStatus log:Status_PreLodged ;
+    log:filedByBroker log:Broker_SeverSped_RS ;
+    log:mrnNumber "26RS00778899001122" ;
+    log:currencyCode "EUR" ;
+    log:declaredValue "31800.00"^^xsd:decimal ;
+    log:avoidedDetentionCostEur "1200.00"^^xsd:decimal .
+
+log:Shipment_SRB_HUN_2026_005
+    a log:Shipment ;
+    log:shipmentId "SHP-2026-005" ;
+    log:cmrWaybillNumber "CMR-2026-10005" ;
+    log:originCountryCode "RS" ;
+    log:destinationCountryCode "HU" ;
+    log:containsCargoItem log:Cargo_OutdoorFootwear_05 ;
+    log:hasTransportLeg log:Leg_Belgrade_Gyor_05 ;
+    log:hasCustomsDeclaration log:Decl_MRN_26RS007788 ;
+    log:hasIncoterms log:Incoterm_EXW .
+
+# --- SHP-2026-006: Vršac (RS) -> Horgoš-Röszke -> Budapest (HU) OTC Pharma GDP ---
+log:Cargo_PharmaSupplements_06
+    a log:CargoItem ;
+    log:offeredByClient log:Client_VrsacPharmaOTC_RS ;
+    log:hasCargoCategory log:Cat_OTCSupplements ;
+    log:hasPackagingType log:Pkg_CorrugatedMasterCarton ;
+    log:hasHandlingRequirement log:Handling_PharmaGDP ;
+    log:taricCode "2106909855" ;
+    log:grossWeightKg "4100.0"^^xsd:decimal ;
+    log:netWeightKg "3820.0"^^xsd:decimal ;
+    log:palletCount 10 ;
+    log:temperatureMinCelsius "15.0"^^xsd:decimal ;
+    log:temperatureMaxCelsius "24.0"^^xsd:decimal .
+
+log:Leg_Vrsac_Budapest_06
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_PanonTrans_HU ;
+    log:crossesBorderAt log:Border_Horgos_Roszke ;
+    log:destinationWarehouse log:Warehouse_BudapestBILK ;
+    log:usesEquipment log:Equipment_Reefer_HU842 ;
+    log:borderWaitMinutes 32 ;
+    log:estimatedDeparture "2026-08-19T06:30:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-08-19T13:15:00"^^xsd:dateTime .
+
+log:Decl_MRN_26RS008812
+    a log:CustomsDeclaration ;
+    log:hasCustomsStatus log:Status_CustomsCleared ;
+    log:filedByBroker log:Broker_PannoniaCustoms_HU ;
+    log:mrnNumber "26RS00881234987611" ;
+    log:currencyCode "EUR" ;
+    log:declaredValue "46500.00"^^xsd:decimal ;
+    log:avoidedDetentionCostEur "1650.00"^^xsd:decimal .
+
+log:Shipment_SRB_HUN_2026_006
+    a log:Shipment ;
+    log:shipmentId "SHP-2026-006" ;
+    log:cmrWaybillNumber "CMR-2026-10006" ;
+    log:originCountryCode "RS" ;
+    log:destinationCountryCode "HU" ;
+    log:containsCargoItem log:Cargo_PharmaSupplements_06 ;
+    log:hasTransportLeg log:Leg_Vrsac_Budapest_06 ;
+    log:hasCustomsDeclaration log:Decl_MRN_26RS008812 ;
+    log:hasIncoterms log:Incoterm_CIP .
+
+# --- SHP-2026-007: Debrecen (HU) -> Kelebija-Tompa -> Novi Sad (RS) Beverages ---
+log:Cargo_MineralWater_07
+    a log:CargoItem ;
+    log:offeredByClient log:Client_DebrecenBeverages_HU ;
+    log:hasCargoCategory log:Cat_BottledBeverages ;
+    log:hasPackagingType log:Pkg_EuroPallet ;
+    log:hasHandlingRequirement log:Handling_KeepDry ;
+    log:taricCode "2201101100" ;
+    log:grossWeightKg "19600.0"^^xsd:decimal ;
+    log:netWeightKg "18400.0"^^xsd:decimal ;
+    log:palletCount 24 .
+
+log:Leg_Debrecen_NoviSad_07
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_VojvodinaCargo_RS ;
+    log:crossesBorderAt log:Border_Kelebija_Tompa ;
+    log:borderWaitMinutes 45 ;
+    log:estimatedDeparture "2026-09-03T07:00:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-09-03T14:20:00"^^xsd:dateTime .
+
+log:Decl_MRN_26HU006654
+    a log:CustomsDeclaration ;
+    log:hasCustomsStatus log:Status_CustomsCleared ;
+    log:filedByBroker log:Broker_SeverSped_RS ;
+    log:mrnNumber "26HU00665432109876" ;
+    log:currencyCode "EUR" ;
+    log:declaredValue "14900.00"^^xsd:decimal ;
+    log:avoidedDetentionCostEur "1100.00"^^xsd:decimal .
+
+log:Shipment_HUN_SRB_2026_007
+    a log:Shipment ;
+    log:shipmentId "SHP-2026-007" ;
+    log:cmrWaybillNumber "CMR-2026-10007" ;
+    log:originCountryCode "HU" ;
+    log:destinationCountryCode "RS" ;
+    log:containsCargoItem log:Cargo_MineralWater_07 ;
+    log:hasTransportLeg log:Leg_Debrecen_NoviSad_07 ;
+    log:hasCustomsDeclaration log:Decl_MRN_26HU006654 ;
+    log:hasIncoterms log:Incoterm_CPT .
+
+# --- SHP-2026-008: Zrenjanin (RS) -> Horgoš-Röszke -> Budapest (HU) Home Textiles ---
+log:Cargo_OrganicTextiles_08
+    a log:CargoItem ;
+    log:offeredByClient log:Client_ZrenjaninTextiles_RS ;
+    log:hasCargoCategory log:Cat_HomeTextiles ;
+    log:hasPackagingType log:Pkg_CorrugatedMasterCarton ;
+    log:hasHandlingRequirement log:Handling_KeepDry ;
+    log:taricCode "6302310090" ;
+    log:grossWeightKg "5400.0"^^xsd:decimal ;
+    log:netWeightKg "5050.0"^^xsd:decimal ;
+    log:palletCount 12 .
+
+log:Leg_Zrenjanin_Budapest_08
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_DanubeExpress_AT ;
+    log:crossesBorderAt log:Border_Horgos_Roszke ;
+    log:destinationWarehouse log:Warehouse_BudapestBILK ;
+    log:borderWaitMinutes 30 ;
+    log:estimatedDeparture "2026-09-14T08:15:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-09-14T15:10:00"^^xsd:dateTime .
+
+log:Decl_MRN_26RS009941
+    a log:CustomsDeclaration ;
+    log:hasCustomsStatus log:Status_CustomsCleared ;
+    log:filedByBroker log:Broker_PannoniaCustoms_HU ;
+    log:mrnNumber "26RS00994123456789" ;
+    log:currencyCode "EUR" ;
+    log:declaredValue "22300.00"^^xsd:decimal ;
+    log:avoidedDetentionCostEur "1350.00"^^xsd:decimal .
+
+log:Shipment_SRB_HUN_2026_008
+    a log:Shipment ;
+    log:shipmentId "SHP-2026-008" ;
+    log:cmrWaybillNumber "CMR-2026-10008" ;
+    log:originCountryCode "RS" ;
+    log:destinationCountryCode "HU" ;
+    log:containsCargoItem log:Cargo_OrganicTextiles_08 ;
+    log:hasTransportLeg log:Leg_Zrenjanin_Budapest_08 ;
+    log:hasCustomsDeclaration log:Decl_MRN_26RS009941 ;
+    log:hasIncoterms log:Incoterm_DAP .
+
+# ==============================================================================
+# INTENTIONALLY INVALID RECORDS (Pre-Ingestion SHACL Gatekeeper Test Cases)
+# ==============================================================================
+
+log:Leg_INVALID_Dates
+    a log:TransportLeg ;
+    log:operatedByCarrier log:Carrier_PanonTrans_HU ;
+    log:crossesBorderAt log:Border_Horgos_Roszke ;
+    log:estimatedDeparture "2026-06-20T18:00:00"^^xsd:dateTime ;
+    log:estimatedArrival "2026-06-20T09:00:00"^^xsd:dateTime .
+
+log:Decl_INVALID_Currency
+    a log:CustomsDeclaration ;
+    log:mrnNumber "BAD-MRN" ;
+    log:currencyCode "EURO" ;
+    log:declaredValue "-500.00"^^xsd:decimal .
+
+log:Shipment_INVALID_999
+    a log:Shipment ;
+    log:shipmentId "SHP-BAD-999" ;
+    log:originCountryCode "SRB" ;
+    log:destinationCountryCode "HUN" ;
+    log:hasTransportLeg log:Leg_INVALID_Dates ;
+    log:hasCustomsDeclaration log:Decl_INVALID_Currency .
+
+log:Cargo_INVALID_WeightAndTemp
+    a log:CargoItem ;
+    log:offeredByClient log:Client_SuboticaDairy_RS ;
+    log:hasCargoCategory log:Cat_ChilledDairy ;
+    log:hasPackagingType log:Pkg_EuroPallet ;
+    log:grossWeightKg "5000.0"^^xsd:decimal ;
+    log:netWeightKg "5400.0"^^xsd:decimal ;
+    log:temperatureMinCelsius "12.0"^^xsd:decimal ;
+    log:temperatureMaxCelsius "4.0"^^xsd:decimal .
